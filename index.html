@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOXER LIQUOR DEMO | Big Store Online Shop</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#f2f2f2;color:#111}
+.top{background:#c00;color:#fff;text-align:center;padding:7px;font-weight:900;font-size:13px}
+header{background:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px #0002}
+.logo{font-weight:900;font-size:26px}.logo b{color:#c00}.logo span{font-size:11px;display:block;font-weight:400;color:#555}
+.search{padding:12px 16px;background:#fff}.search input{width:100%;padding:13px;border-radius:12px;border:1px solid #ddd;font-size:16px;background:#f7f7f7}
+.hero{margin:12px 16px;background:linear-gradient(90deg,#c00,#ff3333);color:#fff;border-radius:18px;padding:18px}.hero h1{margin:0;font-size:30px}.hero p{margin:6px 0}.pill{background:#fff;color:#c00;padding:6px 12px;border-radius:20px;font-weight:800;font-size:12px;display:inline-block}
+.cats{display:flex;gap:8px;overflow:auto;padding:4px 16px}.cat{white-space:nowrap;background:#fff;border:1px solid #ddd;padding:9px 14px;border-radius:20px;font-size:14px;cursor:pointer}.cat.active{background:#111;color:#fff;font-weight:800}
+.grid{padding:10px 16px 130px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px #0001}.card img{width:100%;height:110px;object-fit:cover;background:#eee}
+.body{padding:10px}.body h3{margin:0;font-size:15px}.body p{margin:4px 0;color:#777;font-size:12px}.price{font-size:18px;font-weight:900}.old{color:#999;text-decoration:line-through;font-size:13px;font-weight:400}.save{background:#ffecec;color:#c00;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:800}
+.stock{font-size:12px;font-weight:700;margin:4px 0}.in{color:#0a8}.low{color:#e60}.add{width:100%;background:#c00;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:900;cursor:pointer;margin-top:4px}
+.cart{position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:900;z-index:20}.cart button{background:#c00;color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:900}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:flex-end;z-index:30}.modal.open{display:flex}.sheet{background:#fff;width:100%;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px}
+.item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee}.qty button{background:#eee;border:none;width:28px;height:28px;border-radius:8px;font-size:18px}
+.pay label{display:block;background:#f7f7f7;padding:12px;border-radius:12px;margin:6px 0;border:1px solid #ddd;cursor:pointer}.pay input{margin-right:8px}
+.btn{width:100%;padding:14px;border-radius:12px;border:none;font-weight:900;font-size:16px;cursor:pointer}.btn-red{background:#c00;color:#fff}.btn-green{background:#25D366}
+</style></head><body>
+<div class="top">🔥 DEMO FOR BIG STORES — Made by Ntobeko | 060 220 0251 | This can be YOUR store</div>
+<header><div class="logo">BOXER <b>LIQUOR</b><span>DEMO • NEWCASTLE • BIG STORE VERSION</span></div><div style="font-weight:800">🛵 Delivery<br><span style="font-size:12px;font-weight:400">30-60 min</span></div></header>
+<div class="search"><input id="search" placeholder="🔍 Search 500+ products: Castle, Savanna, Smirnoff..." oninput="render()"></div>
+<div class="hero"><span class="pill">THIS WEEK ONLY</span><h1>Buy 2, Get 1 FREE<br>On All Ciders! 🍏</h1><p>Castle, Black Label, Savanna & more. Cold & delivered to your door.</p><p><b>Free delivery over R500</b> • Pay online or on delivery</p></div>
+<div class="cats" id="cats"></div>
+<div class="grid" id="shop"></div>
+<div style="margin:0 16px 20px;background:#fff;border-radius:16px;padding:14px"><h2 style="margin:0">🏬 Why Big Stores Use This</h2><p>✅ Live stock — customers see what's in stock<br>✅ Online card payment + Cash on delivery<br>✅ Specials & flyers on homepage<br>✅ Manager can update prices<br>✅ Delivery orders go straight to WhatsApp + Email</p><p><b>For Big Stores: Setup R15,000 + R2,500/month</b></p><a href="https://wa.me/27602200251?text=Hi%20Ntobeko!%20I%20want%20a%20big%20store%20app%20like%20this%20for%20my%20shop!" style="display:block;text-align:center;background:#c00;color:#fff;padding:13px;border-radius:12px;font-weight:900;text-decoration:none">📲 Message Ntobeko To Get Yours</a></div>
+<div class="cart"><span id="cartLabel">🛒 0 items • R0</span><button onclick="openCart()">Checkout →</button></div>
+<div class="modal" id="modal"><div class="sheet"><h2 style="margin:0">Checkout <button style="float:right;background:#eee;border:none;padding:6px 12px;border-radius:8px" onclick="closeCart()">X</button></h2><div id="cartItems"></div><p><b>Delivery:</b> <span id="del">R40</span> <span style="color:#777">(Free over R500)</span></p><p style="font-size:20px;font-weight:900">Total: <span id="total">R0</span></p><input placeholder="Your Name" id="name" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-bottom:8px"><input placeholder="Delivery Address in Newcastle" id="addr" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd"><div class="pay" style="margin-top:12px"><b>How do you want to pay?</b><label><input type="radio" name="pay" value="Card Online" checked>💳 Pay Online with Card (SnapScan / PayFast)</label><label><input type="radio" name="pay" value="Cash on Delivery">💵 Cash on Delivery</label><label><input type="radio" name="pay" value="Card on Delivery">💳 Card on Delivery</label></div><button class="btn btn-red" onclick="checkout()">✅ Place Order</button><button class="btn btn-green" style="margin-top:8px" onclick="checkoutWA()">💬 Or Order on WhatsApp</button></div></div>
+<script>
+const products=[
+{name:"Castle Lager 6x500ml",cat:"Beers",price:145,old:165,desc:"6 Pack • Cold",img:"https://images.unsplash.com/photo-1571613316887-6f8d5cbf7ef7?w=600&q=80",stock:42},
+{name:"Black Label 6x500ml",cat:"Beers",price:149,old:169,desc:"6 Pack",img:"https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=600&q=80",stock:35},
+{name:"Heineken 6x500ml",cat:"Beers",price:185,old:210,desc:"6 Pack",img:"https://images.unsplash.com/photo-1618880548007-9eab7d5b1b0f?w=600&q=80",stock:18},
+{name:"Savanna Dry 6x500ml",cat:"Ciders",price:175,old:195,desc:"Buy 2 Get 1 Free",img:"https://images.unsplash.com/photo-1624517452488-04869289c4ca?w=600&q=80",stock:28},
+{name:"Hunters Dry 6x500ml",cat:"Ciders",price:168,old:188,desc:"Buy 2 Get 1 Free",img:"https://images.unsplash.com/photo-1598306442928-4d90f32c6866?w=600&q=80",stock:5},
+{name:"Strongbow 6x440ml",cat:"Ciders",price:145,old:160,desc:"6 Pack",img:"https://images.unsplash.com/photo-1600788886242-5c96aabe3757?w=600&q=80",stock:22},
+{name:"Smirnoff No.21 750ml",cat:"Spirits",price:215,old:240,desc:"Vodka",img:"https://images.unsplash.com/photo-1614313511387-1436a4480ebb?w=600&q=80",stock:12},
+{name:"Klipdrift Premium 750ml",cat:"Spirits",price:245,old:275,desc:"Brandy",img:"https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&q=80",stock:9},
+{name:"J&W 750ml",cat:"Spirits",price:195,old:220,desc:"Whisky",img:"https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&q=80",stock:15},
+{name:"Coca-Cola 2L x2",cat:"Soft Drinks",price:65,old:75,desc:"2 x 2L",img:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=600&q=80",stock:60},
+{name:"Ice 5kg",cat:"Soft Drinks",price:40,old:45,desc:"Keep it cold",img:"https://images.unsplash.com/photo-1564419320461-6870880221ad?w=600&q=80",stock:40},
+{name:"Braai Combo Pack",cat:"Meat & Braai",price:399,old:499,desc:"2kg Meat + 6 Beers",img:"https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600&q=80",stock:8},
+];
+let cats=["All","Beers","Ciders","Spirits","Soft Drinks","Meat & Braai"],active="All",cart={};
+function renderCats(){document.getElementById('cats').innerHTML=cats.map(c=>`<div class="cat ${c==active?'active':''}" onclick="setCat('${c}')">${c}</div>`).join('')}
+function setCat(c){active=c;renderCats();render()}
+function render(){let q=(document.getElementById('search').value||'').toLowerCase();let list=products.filter(p=>(active=='All'||p.cat==active)&&p.name.toLowerCase().includes(q));document.getElementById('shop').innerHTML=list.map(p=>`<div class="card"><img src="${p.img}"><div class="body"><h3>${p.name}</h3><p>${p.desc}</p><div><span class="price">R${p.price}</span> <span class="old">R${p.old}</span> <span class="save">SAVE R${p.old-p.price}</span></div><div class="stock ${p.stock<10?'low':'in'}">${p.stock<10?'⚠️ Only '+p.stock+' left':'✅ In Stock: '+p.stock}</div><button class="add" onclick="add('${p.name}')">+ Add to Cart</button></div></div>`).join('')}
+function add(n){cart[n]=(cart[n]||0)+1;update()}
+function update(){let count=Object.values(cart).reduce((a,b)=>a+b,0);let sub=Object.entries(cart).reduce((s,[n,q])=>s+products.find(p=>p.name==n).price*q,0);let del=sub>=500||sub==0?0:40;let total=sub+del;document.getElementById('cartLabel').innerText=`🛒 ${count} items • R${total}`;document.getElementById('del').innerText='R'+del;document.getElementById('total').innerText='R'+total;let el=document.getElementById('cartItems');el.innerHTML=Object.entries(cart).length?Object.entries(cart).map(([n,q])=>{let p=products.find(x=>x.name==n);return `<div class="item"><div><b>${n}</b><br>R${p.price} x ${q} = R${p.price*q}</div><div class="qty"><button onclick="chg('${n}',-1)">-</button> ${q} <button onclick="chg('${n}',1)">+</button></div></div>`}).join(''):'<p>Cart is empty.</p>'}
+function chg(n,d){cart[n]=(cart[n]||0)+d;if(cart[n]<=0)delete cart[n];update()}
+function openCart(){update();document.getElementById('modal').classList.add('open')}
+function closeCart(){document.getElementById('modal').classList.remove('open')}
+function checkout(){let pay=document.querySelector('input[name=pay]:checked').value;alert('Demo Order Placed!\\nPayment: '+pay+'\\nTotal: '+document.getElementById('total').innerText+'\\nIn real store, this would go to card payment + manager WhatsApp.');}
+function checkoutWA(){let name=document.getElementById('name').value||'Customer';let addr=document.getElementById('addr').value||'Collection';let total=document.getElementById('total').innerText;let msg=`Hi! BIG STORE ORDER:\n\n${Object.entries(cart).map(([n,q])=>`• ${q}x ${n}`).join('\n')}\n\nTotal: ${total}\nName: ${name}\nAddress: ${addr}`;window.open('https://wa.me/27602200251?text='+encodeURIComponent(msg),'_blank')}
+renderCats();render();update();
+</script></body></html>
